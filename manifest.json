@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "FRAMECHECK 뉴스 수집기",
+  "version": "1.0.0",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://news.naver.com/*",
+    "https://n.news.naver.com/*",
+    "https://search.naver.com/*",
+    "https://news.daum.net/*",
+    "https://v.daum.net/*",
+    "https://search.daum.net/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "FRAMECHECK 열기"
+  }
+}
