@@ -1,0 +1,50 @@
+name: Collect news and publish FRAMECHECK
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  push:
+    branches: [main]
+    paths-ignore:
+      - news.json
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: framecheck-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python collect.py
+      - name: Save article archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update RSS archive"
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - run: |
+          mkdir -p site
+          cp FRAMECHECK_GitHub_index.html site/index.html
+          cp FRAMECHECK_GitHub_index.html news.json site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
