@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FRAMECHECK — News Intelligence Platform</title>
+<style>
+:root{--bg:#07112c;--panel:#0d1a43;--panel2:#101f50;--line:#21346e;--text:#f7f9ff;--muted:#9fb0de;--cyan:#63e7ff;--violet:#8c5cff;--pink:#ff7edb;--green:#57e6a5;--yellow:#ffd76b;--red:#ff7f96;--shadow:0 24px 70px rgba(0,0,0,.32)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#18265d 0,transparent 24%),linear-gradient(180deg,#07112c,#050b1f 65%,#050918);color:var(--text);font-family:Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:1440px;margin:auto;padding:0 24px}.topbar{position:sticky;top:0;z-index:50;background:rgba(5,11,31,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}.topbar .inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.04em}.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet) 60%,var(--pink));box-shadow:0 0 30px rgba(99,231,255,.35);display:grid;place-items:center;font-weight:1000;color:#07112c}.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.08em}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button,.btn{border:1px solid rgba(255,255,255,.08);color:var(--text);background:rgba(255,255,255,.04);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}.nav button.active,.nav button:hover,.btn.primary{background:linear-gradient(135deg,rgba(99,231,255,.18),rgba(140,92,255,.26));border-color:rgba(99,231,255,.28)}.hero{padding:64px 0 30px;display:grid;grid-template-columns:1.35fr .65fr;gap:32px;align-items:end}.kicker{color:var(--cyan);font-weight:800;letter-spacing:.08em;font-size:13px}.hero h1{font-size:clamp(44px,7vw,92px);line-height:.93;letter-spacing:-.07em;margin:10px 0 18px}.hero p{max-width:800px;color:#cad5f7;font-size:18px;line-height:1.75;margin:0}.hero-card{background:linear-gradient(180deg,rgba(19,36,89,.9),rgba(10,24,63,.9));border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:24px;box-shadow:var(--shadow)}.hero-card .big{font-size:38px;font-weight:900;letter-spacing:-.04em}.hero-card .meta{color:var(--muted);font-size:13px;margin-top:7px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 28px}.stat{background:rgba(13,26,67,.7);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:18px}.stat strong{display:block;font-size:28px;margin-bottom:5px}.stat span{color:var(--muted);font-size:13px}.section{display:none;padding:22px 0 70px}.section.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:14px 0 18px}.section-head h2{font-size:34px;letter-spacing:-.04em;margin:0}.section-head p{color:var(--muted);margin:6px 0 0}.grid{display:grid;gap:16px}.issues{grid-template-columns:repeat(3,1fr)}.card{background:linear-gradient(180deg,rgba(14,29,74,.9),rgba(10,22,57,.92));border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.14)}.issue-card{cursor:pointer;transition:.2s ease}.issue-card:hover{transform:translateY(-3px);border-color:rgba(99,231,255,.35)}.pill{display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border-radius:999px;background:rgba(99,231,255,.08);border:1px solid rgba(99,231,255,.2);color:#baf5ff;font-size:11px;font-weight:800}.issue-card h3{font-size:21px;line-height:1.35;margin:12px 0 8px;letter-spacing:-.03em}.trend{height:8px;background:#13255b;border-radius:999px;overflow:hidden;margin:14px 0 8px}.trend i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));border-radius:999px}.tiny{font-size:12px;color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.toolbar input,.toolbar select,.input{background:#0b173d;color:var(--text);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 13px;outline:none}.toolbar input{min-width:280px;flex:1}.news-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.news{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;background:rgba(13,26,67,.72);border:1px solid rgba(255,255,255,.07);padding:16px;border-radius:17px}.source{font-weight:900;color:#c9d7ff}.news h4{margin:0 0 7px;font-size:16px;line-height:1.4}.news .meta{font-size:12px;color:var(--muted)}.news a{color:var(--cyan);text-decoration:none;font-size:13px;font-weight:800}.compare-shell{display:grid;grid-template-columns:340px 1fr;gap:18px}.issue-menu{display:flex;flex-direction:column;gap:8px}.issue-menu button{text-align:left;background:#0d1a43;color:var(--text);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px;cursor:pointer}.issue-menu button.active{border-color:rgba(99,231,255,.4);background:linear-gradient(135deg,rgba(99,231,255,.12),rgba(140,92,255,.16))}.frame-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.frame-item{border-left:3px solid var(--violet);padding:14px 16px;background:#0b173d;border-radius:10px}.frame-item .outlet{font-weight:900;color:#bcd0ff;font-size:13px}.frame-item .headline{font-size:18px;font-weight:850;line-height:1.45;margin:7px 0}.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:11px;padding:5px 7px;border-radius:8px;background:#17275b;color:#d6e1ff}.cluster{display:grid;grid-template-columns:160px 1fr 90px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}.cluster:last-child{border-bottom:0}.score{font-size:24px;font-weight:900;text-align:right}.suspects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.suspect{padding:18px;background:#0b173d;border-radius:16px;border:1px solid rgba(255,255,255,.07)}.meter{height:9px;background:#17275b;border-radius:999px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--yellow),var(--red))}.subscriptions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.sub{padding:16px;border-radius:16px;background:#0c183f;border:1px solid rgba(255,255,255,.08);cursor:pointer}.sub.active{border-color:rgba(87,230,165,.5);box-shadow:inset 0 0 0 1px rgba(87,230,165,.2)}.sub b{display:block;margin-bottom:4px}.refresh-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.code-note{background:#08122f;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;color:#b8c7ef;font-size:13px;line-height:1.6}.notice{padding:14px 16px;border-radius:14px;background:rgba(255,215,107,.08);border:1px solid rgba(255,215,107,.18);color:#ffe59d;font-size:13px;line-height:1.6}.footer{border-top:1px solid rgba(255,255,255,.07);padding:28px 0 48px;color:var(--muted);font-size:12px}.modal{position:fixed;inset:0;background:rgba(2,6,20,.78);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px;z-index:100}.modal.open{display:flex}.modal-box{width:min(1100px,100%);max-height:86vh;overflow:auto;background:#091536;border:1px solid rgba(255,255,255,.11);border-radius:24px;padding:24px;box-shadow:var(--shadow)}.close{float:right}.accent{background:linear-gradient(90deg,var(--cyan),#fff 45%,#d6c6ff 75%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.empty{text-align:center;padding:50px;color:var(--muted)}@media(max-width:980px){.hero,.compare-shell,.refresh-grid{grid-template-columns:1fr}.issues,.subscriptions{grid-template-columns:repeat(2,1fr)}.news-list,.frame-grid,.suspects{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.wrap{padding:0 14px}.topbar .inner{height:auto;padding:12px 0;align-items:flex-start;flex-direction:column}.hero{padding-top:38px}.issues,.subscriptions,.stats{grid-template-columns:1fr}.news{grid-template-columns:1fr}.nav{overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:4px}.nav button{white-space:nowrap}.section-head{align-items:flex-start;flex-direction:column}}
+
+.sentiment-badge{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:6px 9px;border-radius:10px;font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,.18)}
+.sent-positive{background:rgba(52,211,153,.12);color:#7bf0c5;border-color:rgba(52,211,153,.3)}
+.sent-neutral{background:rgba(148,163,184,.13);color:#dbe3ee;border-color:rgba(148,163,184,.3)}
+.sent-negative{background:rgba(251,113,133,.12);color:#ff9cac;border-color:rgba(251,113,133,.3)}
+.active-sentiment{background:linear-gradient(90deg,#7657ff,#a742e6)!important;color:#fff!important;border-color:transparent!important}
+
+
+#statNews,#statOutlets,#statIssues,#statDup,#heroCount{display:none!important}
+.feature-stats .stat b{font-size:22px}
+.feature-stats .stat span{display:block;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap inner"><div class="brand"><div class="brand-mark">F</div><div>FRAMECHECK<small>NEWS INTELLIGENCE PLATFORM</small></div></div><nav class="nav" id="nav"></nav></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="kicker">실제 공개 기사 데이터 기반 분석</div><h1>같은 뉴스,<br><span class="accent">다른 프레임.</span></h1><p>주요 언론사의 헤드라인을 이슈 단위로 묶어 반복 보도를 줄이고, 매체별 강조점과 유사성을 비교합니다. 특정 언론사의 옳고 그름을 판정하지 않고, 제목과 출처에서 관찰되는 차이를 구조화합니다.</p></div><aside class="hero-card"><div class="tiny">오늘의 데이터 상태</div><div class="big" id="heroCount">—</div><div class="meta" id="heroMeta">뉴스 스냅샷 계산 중</div><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="go('refresh')">데이터 갱신</button><button class="btn" onclick="downloadBriefing()">브리핑 다운로드</button></div></aside></section>
+<div class="stats"><div class="stat"><strong id="statNews">0</strong><span>수집 기사</span></div><div class="stat"><strong id="statOutlets">0</strong><span>언론사</span></div><div class="stat"><strong id="statIssues">0</strong><span>주요 이슈</span></div><div class="stat"><strong id="statDup">0</strong><span>유사도 검토 후보</span></div></div>
+<section id="dashboard" class="section active"><div class="section-head"><div><h2>오늘의 이슈</h2><p>반복 빈도와 기사 묶음 규모를 기준으로 주요 흐름을 보여줍니다.</p></div><span class="pill">STANDALONE NEWS ANALYSIS</span></div><div class="grid issues" id="issueCards"></div></section>
+<section id="compare" class="section"><div class="section-head"><div><h2>언론사별 프레임 비교</h2><p>같은 사건을 다룬 제목에서 강조 주체·핵심 쟁점·표현 차이를 비교합니다.</p></div></div><div class="compare-shell"><div class="card"><div class="issue-menu" id="issueMenu"></div></div><div class="card" id="comparePanel"></div></div></section>
+<section id="clusters" class="section"><div class="section-head"><div><h2>유사 뉘앙스 군집</h2><p>의미가 가까운 제목은 묶고, 상이한 관점은 별도 묶음으로 표시합니다.</p></div></div><div class="card" id="clusterList"></div></section>
+<section id="similar" class="section">
+  <div class="section-head">
+    <div>
+      <h2>유사·재작성 검토</h2>
+      <p>제목·문장 구조·핵심 정보의 겹침을 보여주되, 전재·보도자료·속보 여부를 함께 확인해 복제 여부를 단정하지 않습니다.</p>
+    </div>
+    <button class="btn" onclick="recomputeSimilarity()">내장 기사 유사도 다시 계산</button>
+  </div>
+
+  <div class="notice" style="margin-bottom:18px">
+    <b>판단 원칙</b> · 제목이 비슷하다는 이유만으로 재작성·무단복제로 판단하지 않습니다.
+    통신사 전재, 기업 보도자료, 속보처럼 원문 정보가 동일한 경우를 별도로 표시합니다.
+  </div>
+
+  <div class="section-head" style="margin-top:4px">
+    <div>
+      <div class="eyebrow">VERIFIED EXAMPLES</div>
+      <h3 style="font-size:22px;margin-top:6px">실제 유사 보도 사례</h3>
+    </div>
+  </div>
+
+  <div class="suspects verified-cases">
+
+    <div class="suspect">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span class="pill">거의 동일 제목</span>
+        <span class="sentiment-badge sent-neutral">속보 재배포</span>
+      </div>
+      <div class="meter" style="margin-top:14px"><i style="width:96%"></i></div>
+      <div class="tiny" style="margin:6px 0 14px"><b>96%</b> 제목 유사도 예시</div>
+      <div><b>연합뉴스</b> · [속보] LG엔솔, 생산공장 3곳 추가 재가동…15곳 중 13곳 정상화</div>
+      <div class="tiny" style="margin:7px 0">2026.12.08 08:27</div>
+      <div style="margin:12px 0"><b>SBS</b> · [속보] LG엔솔, 생산공장 3곳 추가 재가동…15곳 중 13곳 정상화</div>
+      <div class="tiny">2026.12.08 08:28</div>
+      <div class="code-note" style="margin-top:14px">
+        <b>검토 포인트</b> · 제목이 사실상 동일하고 발행 시각도 1분 차이지만, 속보·통신사 정보 재전달 가능성이 높아 시간과 제목만으로 복제를 판정하지 않음.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <a class="btn" target="_blank" href="https://www.yna.co.kr/view/AKR20261208027900003">연합뉴스 원문 ↗</a>
+        <a class="btn" target="_blank" href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008882123">SBS 원문 ↗</a>
+      </div>
+    </div>
+
+    <div class="suspect">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span class="pill">동일 제목·동일 본문</span>
+        <span class="sentiment-badge sent-neutral">통신사 전재</span>
+      </div>
+      <div class="meter" style="margin-top:14px"><i style="width:100%"></i></div>
+      <div class="tiny" style="margin:6px 0 14px"><b>100%</b> 제목 일치 사례</div>
+      <div><b>뉴스1</b> · [뉴스1 PICK] 한국은행, 기준금리 연 3.00% 동결⋯긴축 속도 조절</div>
+      <div style="margin:12px 0"><b>파이낸셜뉴스</b> · [뉴스1 PICK] 한국은행, 기준금리 연 3.00% 동결⋯긴축 속도 조절</div>
+      <div class="code-note" style="margin-top:14px">
+        <b>검토 포인트</b> · 제목과 본문이 동일하지만 파이낸셜뉴스 페이지에 출처가 뉴스1로 표시된다. 이런 경우는 무단복제가 아니라 정식 전재 가능성을 우선 확인해야 함.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <a class="btn" target="_blank" href="https://www.news1.kr/finance/financial-policy/6328586">뉴스1 원문 ↗</a>
+        <a class="btn" target="_blank" href="https://www.fnnews.com/news/202610221341288397">전재 기사 ↗</a>
+      </div>
+    </div>
+
+    <div class="suspect">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span class="pill">제목만 일부 변형</span>
+        <span class="sentiment-badge sent-neutral">보도자료 기반</span>
+      </div>
+      <div class="meter" style="margin-top:14px"><i style="width:78%"></i></div>
+      <div class="tiny" style="margin:6px 0 14px"><b>78%</b> 핵심 표현 중첩 예시</div>
+      <div><b>뉴스핌</b> · 카카오엔터, '대한민국 저작권 보호 대상' 장관표창·원장표창 동시 수상</div>
+      <div style="margin:12px 0"><b>아시아투데이</b> · 카카오엔터, 불법 콘텐츠 11억건 삭제…저작권 보호 대상 2관왕</div>
+      <div class="code-note" style="margin-top:14px">
+        <b>검토 포인트</b> · 제목은 다르지만 수상 사실, 11억건 삭제, 장관·원장표창 등 핵심 정보가 동일하다. 기업 보도자료를 바탕으로 작성된 기사군인지 원출처를 함께 확인.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <a class="btn" target="_blank" href="https://www.newspim.com/news/view/20261202000236">뉴스핌 ↗</a>
+        <a class="btn" target="_blank" href="https://ww2.asiatoday.co.kr/kn/view.php?key=20261202010000728">아시아투데이 ↗</a>
+        <a class="btn" target="_blank" href="https://www.kakaoent.com/pr/detail/649">기업 보도자료 ↗</a>
+      </div>
+    </div>
+
+    <div class="suspect">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span class="pill">같은 사실·다른 제목</span>
+        <span class="sentiment-badge sent-neutral">인사 보도 군집</span>
+      </div>
+      <div class="meter" style="margin-top:14px"><i style="width:72%"></i></div>
+      <div class="tiny" style="margin:6px 0 14px"><b>72%</b> 핵심 정보 중첩 예시</div>
+      <div><b>뉴스핌</b> · 현대차그룹, 임원 232명 승진·선임…R&D·품질 인재 전진 배치로 '기술 중심' 강화</div>
+      <div style="margin:12px 0"><b>뉴시스</b> · 현대차그룹, 232명 임원 승진·선임…부사장·전무 승진 33.3% 늘려 "안정 속 실행력 강화"</div>
+      <div style="margin:12px 0"><b>연합뉴스</b> · 승진 늘린 현대차그룹…AI·보안 분야는 삼성SDS 출신 인재 영입(종합)</div>
+      <div class="code-note" style="margin-top:14px">
+        <b>검토 포인트</b> · 제목은 서로 다르지만 '232명 인사', R&D·기술 인재 강화 등 같은 발표 내용을 공유한다. 단순 문자열 유사도보다 핵심 사실 단위의 중복 여부를 함께 보는 사례.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <a class="btn" target="_blank" href="https://web3.newspim.com/news/view/20261217000375">뉴스핌 ↗</a>
+        <a class="btn" target="_blank" href="https://nwww.newsis.com/view/NISX20261217_0003912841">뉴시스 ↗</a>
+        <a class="btn" target="_blank" href="https://www.yna.co.kr/view/AKR20261217066851003">연합뉴스 ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-head" style="margin-top:28px">
+    <div>
+      <div class="eyebrow">AUTO DETECTION</div>
+      <h3 style="font-size:22px;margin-top:6px">내장 기사 자동 검토 후보</h3>
+    </div>
+  </div>
+  <div class="suspects" id="suspectList"></div>
+</section>
+<section id="news" class="section"><div class="section-head"><div><h2>전체 뉴스</h2><p>KBS·SBS·MBC·조중동·경향·한겨레·서울경제·매일경제·한국경제·연합뉴스 등 주요 매체를 한 번에 확인합니다.</p></div></div><div class="toolbar"><input id="search" placeholder="제목·언론사·키워드 검색" oninput="renderNews()"><select id="outletFilter" onchange="renderNews()"><option value="">전체 언론사</option></select><select id="topicFilter" onchange="renderNews()"><option value="">전체 이슈</option></select><button class="btn" onclick="downloadCSV()">CSV 다운로드</button><button class="btn" onclick="downloadJSON()">JSON 다운로드</button></div>
+    <div id="sentimentFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+      <button class="btn active-sentiment" onclick="setSentimentFilter('',this)">전체</button>
+      <button class="btn" onclick="setSentimentFilter('긍정',this)">긍정</button>
+      <button class="btn" onclick="setSentimentFilter('중립',this)">중립</button>
+      <button class="btn" onclick="setSentimentFilter('부정',this)">부정</button>
+      <span class="tiny" style="align-self:center">※ 제목 표현 기반 자동 분류</span>
+    </div>
+    <div class="news-list" id="newsList"></div></section>
+<section id="subscribe" class="section"><div class="section-head"><div><h2>관심 주제 구독</h2><p>관심 주제를 선택하면 관련 이슈를 상단에 우선 표시합니다. 설정은 이 브라우저에 저장됩니다.</p></div></div><div class="subscriptions" id="subs"></div><div class="card" style="margin-top:16px"><h3 style="margin-top:0">내 관심 이슈</h3><div id="subFeed"></div></div></section>
+
+</main>
+<div class="modal" id="modal"><div class="modal-box"><button class="btn close" onclick="closeModal()">닫기</button><div id="modalContent"></div></div></div>
+<footer class="footer"><div class="wrap">FRAMECHECK · 분석 결과는 제목과 공개 출처를 기반으로 한 비교 보조 정보입니다. 정치적 성향·진실성·AI 작성 여부를 자동 확정하지 않습니다. 원문 확인을 권장합니다.</div></footer>
+<script>
+const SNAPSHOT=[{"outlet": "중앙일보", "title": "AI는 못하는 뜨개질·손글씨…‘느리고 불편한 것’이 돈 된다", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "삼성중 1.6조원어치 LNG선 등 6척 따내…올해 들어 10조 수주", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "산업·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "LG생건이 제품화할 탈모 미리 막는 물질, AI가 하루에 찾았다", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "배민·풀무원·무신사 등 41곳…국세청, 탈세 혐의 세무조사", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "투자 상담에 매매까지…월가 긴장시키는 AI", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "공공분양 84㎡ 분양가 8억원대인데…건설원가 또 올랐다", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "손상된 고막, 수술 없이 치료하는 재생패치 세계 첫 개발", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "영국 전 총리 탄 열차 노렸나…폴란드 2㎞ 밖 때린 푸틴", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "감사원 “YTN 지분 매각때 이동관 등 부당 개입 정황”", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "국힘, 여당 지지율 제치자…“장동혁 덕” “한동훈 덕” 해몽 경쟁", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "김성수, 이 대통령 파기환송에 “절차적 진행 다소 이례적”", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "정치", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "[속보] 트럼프 “우크라·러시아, 에너지 시설 공격 않는데 동의”", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제·외교", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "내가 찍은 사진이 지도가 된다…막힘없는 서울 ‘AI 보행 내비’", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "‘대미투자 1호’ 발표날 맞춰…조현, 미국서 루비오 만난다", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "[단독] 한국인은 대출 막혔는데…서울·30억집 산 외국인 꼼수", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“중국이 한국산 안 사도 되는 게 위험”…K소부장 경고음", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "[단독] “자살 충동 들어도 갈 데 없다”…정신 응급 입원까지 4시간 반", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "이형일·김승원·이소영 오늘 청문회…부동산·청탁 의혹 놓고 여야 격돌", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "부동산", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "美부통령 “AI 업계 규제강화 요청…트로이 목마 같다”", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "1억 넘는 주식 가진 미성년자 5400명…가장 많이 담은 종목은", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "증시·투자", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "사우디 송유관 드론 공격받아 폐쇄…국제유가 또 급등", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "美법원, 트럼프 정부 ‘유학생 비자 4년 제한’ 시행 하루 전 제동", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제·외교", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "수도권제1순환고속도로에서 차량 6대 연쇄 추돌…1명 사망", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "사회", "section": "사회", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "정부 ‘메가특구 주52시간 완화’ 원포인트 사회적대화 제안", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "정치", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "러시아 선박 냉동창고서 가스 누출…2명 심정지", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "이소영 “규제 합리화·자본시장 신뢰 회복…‘국가창업시대’ 열겠다”", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "수업 안 듣고도 국가장학금…출석·성적 조작한 교수·학생 47명 송치", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“인류멸망론은 사기”…AI에 ‘정치의 언어’ 덧씌운 트럼프", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "졸업만 하면 하이닉스…역대 최다 8994명 몰린 ‘취업 보장’ 학과", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "반도체", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "기록적 폭염에도 아랑곳없는 트럼프, AI 패권 꿈꾸며 온실가스 규제 줄줄이 철폐", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "사우디 송유관 피격에 11월 국내 원유 수급 ‘빨간불’", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "말다툼하다 “인간쓰레기네”…대법 “모욕죄 인정 안돼”", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "사회", "section": "사회", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "엔비디아 손잡고 토요타 5436억 쐈다…강남에 뜬 中로보택시", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "산업·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "‘아시아 원톱’ 김시우, 10월 제네시스 챔피언십 출격", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "이소영 “주 52시간제 획일적 규제 개선해야…포괄임금제 금지는 기업 부담”", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "한밤 700m 수직암벽에 고립된 등반가…드론이 구한 방법", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“AI 속도 늦추자” 외쳤지만...AI는 비트코인 ‘해킹시계’ 앞당겼다", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "트럼프에 뒤통수 맞았다…美에 840조 바친 사우디 최악 위기", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제·외교", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "숭실대·KOICA, AI·ICT 전문인재 양성…2028년까지 44명", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "李 지지율 30% 붕괴 위기에…18일 회견서 ‘3대 논란’ 정면돌파", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "피클플러스, 6년만에 새 BI 공개…오프라인 영역 확장", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“혼자선 감당 어려워”…‘주호민 사건’ 교사 곁에 교권보호관 선다", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "사회", "section": "사회", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "국민통합위원장에 김부겸 유력…중도확장·통합 다시 ‘시동’", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "한·카자흐 정상회담…원유·원전 협력, ‘포괄적 전략동반자’ 격상", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제·외교", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "원아 12명 114차례 때리고 학대…어린이집 교사 2명 실형", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“중국풍 옷이 한복?”…경주 전광판 ‘中 소개’ 황당 표기 발칵", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "‘해트트릭’ 엄지성, 쏘는 족족 골 터졌다…韓, 카타르에 4-1 완승", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“출퇴근·통학 어쩌나”…서울시민 10명 중 8명 버스파업 반대", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "수갑·족쇄 찼다…‘조지아 구금’ 한국인 300여 명, 트럼프 행정부에 법적대응", "time": "2026-09-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/09/15", "topic": "국제·외교", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "[뉴스브리핑] 오늘의 주요뉴스…임신중지 약물 도입 추진…9주 이하 대상", "time": "2026-09-16 12:00", "url": "https://news.sbs.co.kr/news/programMain.do?broad_date=20260916&prog_cd=RN", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "[여담야담] '김승원 임명 반대' 52.1%…민주 성치훈 \"개각 통한 반등 모멘텀 마련 실패\"", "time": "2026-09-16 12:00", "url": "https://news.sbs.co.kr/news/programMain.do?broad_date=20260916&prog_cd=RN", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "[여담야담] 이 대통령 지지율 또 최저치…민주 성치훈 \"연임개헌·공소취소 해명만으론 부족\"", "time": "2026-09-16 12:00", "url": "https://news.sbs.co.kr/news/programMain.do?broad_date=20260916&prog_cd=RN", "topic": "정치", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "한동훈 \"김승원 임명 강행 땐 거리로 나가야\"…장동혁·한동훈, 장외투쟁 한 배 타나?", "time": "2026-09-16 12:00", "url": "https://news.sbs.co.kr/news/programMain.do?broad_date=20260916&prog_cd=RN", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "10·29 이태원 참사 4주기 기억식", "time": "2026-10-29 12:00", "url": "https://imnews.imbc.com/replay/newsflash/2026.html", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "2027년도 예산안 - 이재명 대통령 시정연설", "time": "2026-11-02 12:00", "url": "https://imnews.imbc.com/replay/newsflash/2026.html", "topic": "정치", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "미국의 선택", "time": "2026-11-04 12:00", "url": "https://imnews.imbc.com/replay/newsflash/2026.html", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "2026 한일정상회담", "time": "2026-11-17 12:00", "url": "https://imnews.imbc.com/replay/newsflash/2026.html", "topic": "국제·외교", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "2026 한중정상회담", "time": "2026-11-18 12:00", "url": "https://imnews.imbc.com/replay/newsflash/2026.html", "topic": "국제·외교", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "2026 제2차 정책토론회", "time": "2026-11-24 12:00", "url": "https://imnews.imbc.com/replay/newsflash/2026.html", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "매일경제", "title": "청년 임금근로자 46% 비정규직…통계 작성 후 최고", "time": "2026-11-15 12:00", "url": "https://mmoney.mk.co.kr/news/daily?date=20261115", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "매일경제", "title": "서울 1순위 청약자 4년 만에 최저…강남3구 공급 급감", "time": "2026-11-15 12:00", "url": "https://mmoney.mk.co.kr/news/daily?date=20261115", "topic": "부동산", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "매일경제", "title": "한은 금 ETF 40%↑…시세 하락에 평가액 감소", "time": "2026-11-15 12:00", "url": "https://mmoney.mk.co.kr/news/daily?date=20261115", "topic": "경제", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "매일경제", "title": "\"미국 AI 투자붐 2028년 전후 조정 가능성\"", "time": "2026-11-15 12:00", "url": "https://mmoney.mk.co.kr/news/daily?date=20261115", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "매일경제", "title": "ICT 수출 두 달째 700억달러대…반도체 259%↑", "time": "2026-11-15 12:00", "url": "https://mmoney.mk.co.kr/news/daily?date=20261115", "topic": "반도체", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "매일경제", "title": "불법사금융 피해 온라인 신청 가능…채무종결 ", "time": "2026-11-15 12:00", "url": "https://mmoney.mk.co.kr/news/daily?date=20261115", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "매일경제", "title": "저축은행 예금금리 3.90%…4%대 상품 154개로", "time": "2026-11-15 12:00", "url": "https://mmoney.mk.co.kr/news/daily?date=20261115", "topic": "경제", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "매일경제", "title": "법인 참여 기약 없어…거래소 법인영업 조직 축소", "time": "2026-11-15 12:00", "url": "https://mmoney.mk.co.kr/news/daily?date=20261115", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "잠수함 도면만 넘긴 줄 알았는데…방산대표, 실물 장비도 밀반출 의혹", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "‘800조’ 호남 반도체 부지 속도전…1월 주민투표는 늦어지나", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "반도체", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“한방에 텍사스 초토화”…푸틴 ‘사탄2’ 핵미사일 실전 배치", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "이 대통령 “한반도 비핵화는 이상적 목표”…핵동결에 무게", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "정치", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "국토부 “토허제 37곳 모두 재지정 검토…해제 땐 집값 더 뛸 우려”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "헌재, 조희대 탄핵 심판 속도 낸다…29일 첫 심리", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "조희대 탄핵", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "40대·여성까지 떠났다…여당 핵심지지층 이탈", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "李대통령, 美 마이애미서 G20 정상회의 공식 일정 돌입", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "국제·외교", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "손흥민, 10년 연속 ‘한국 빛낸 스포츠 스타’ 1위", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "문화·스포츠", "section": "문화·스포츠", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "정상들 숙박비도 자기 주머니로? 트럼프 G20 사익 추구 논란", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "국제·외교", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "李, MAGA에 빗대 “G20 다시 위대하게”…트럼프 “베리 나이스”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "국제·외교", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "트럼프 “관세 성과” 자랑하자…시진핑 “보호주의 반대” 맞대응", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "국제·외교", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“구로역 3분? 도보 10분”…AI 뮤즈, 전세 허위 매물도 걸렀다", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“AI 고수일수록 과대망상 걸려…뇌 PT 선생님 큰돈 벌 것”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“YES” 세 번에 법 만들었다…미국서 벌어진 AI의 권력 장악", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "AI에 물으며 빚투하면서…“내 투자 능력 자신있다” 위태로운 Z세대", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“배터리 교체” 충전 3분컷 중국…한국은 “기기 먹통” 입구컷", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "산업·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "기름값 아끼려 전기차 샀는데…연 2만㎞씩 7년 타야 이득", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "‘공짜 AI비서’ 푸는 구글…“보안에 집중” 시리 키우는 애플", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "반포 원베일리 30% 떨어져 51억…성북은 집값 20% 뛰었다", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "美, 한국 지상전은 안 돕는다? ‘따로국밥’ 병렬형 전작권 진실", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "‘트럼프 엄호’ 푸틴 “침공 아니다”…유럽 “살육 멈춰라” 정면 반박", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "국제·외교", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“AI 부정행위 때문에 불안했지만”…수능 만점자가 밝힌 공부 비결", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "[속보] 北, 한미NCG회의 거론…“핵활동에 가속력 부가·필요성 부각”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "이번엔 나사·美에너지부 등 80여곳 무더기 AI해킹…월초엔 FBI·CIA도 당해", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "음식점 앞 골목에 야외 테이블 놨더니…매출 최대 32% 증가", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "연구실 동료 얼굴로 딥페이크 성착취물 …中유학생 2심도 실형", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "한준호 취임 첫날 “무거운 책임감…성과와 실적으로 국민께 보답”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "‘현금 복지’ 많이 쓴 교육청, 교부금 최대 100억 깎는다…페널티 10배로", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "사회", "section": "사회", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "미국, G20 무대서 잇따라 무역협정…베트남 관세 0%, 튀르키예 F-35 승인", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "국제·외교", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "1m 넘는 폭설에 설악산 등산로 못 뚫었다 “무거운 눈에 나무 쓰러져”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "“초교서도 시국선언문” 알고보니…‘조희대 탄핵’ 휘말린 학생들", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "조희대 탄핵", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "폭락장에도 60억 벌었다…대왕개미 “철저히 이 종목 단타”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "1인 가구 824만 시대…70세 이상이 20%↑", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "배달기사 결국 분신 시도…‘배달 갑질 논란’ 청담 아파트 발칵", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "부동산", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "소방설비기사 시험장서 AI안경으로 문제 푼 30대 구속", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "한화오션, 한전기술과 손잡고 ‘바다 위 원전’ 공동개발 나선다", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "한은 총재 “물가상승률 2% 목표 유지…고물가 방치하면 취약계층 피해 가장 커”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "전기차 발 빼던 포드·GM…‘값싼 배터리’로 승부수 건다", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "산업·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "[속보] 코스피, 2.4% 내린 5010 마감…가까스로 5000피 턱걸이", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "증시·투자", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "미·중 정상회담 앞두고 핵기지 찾은 김정은…北 “핵태세 강화 추가 조치”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "국제·외교", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "하이닉스 ‘자사주 방패’ 끝, 은행주 급락…5000선 아슬아슬 코스피", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "증시·투자", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "소재·인재·공급망…K반도체가 일본으로 향하는 세 가지 이유", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "반도체", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "AI 비서가 사람인 척 ‘010’ 전화걸어도 되나?…모두의 AI 첫날부터 논란", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "당정, 납품대금 지급기한 ‘60일→30일’ 가닥…전 업종 적용 추진", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "삼성 준감위, 노사 갈등 논의…주주환원 시점엔 “편법 아니다”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "산업·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "김성주 “국민연금 퇴직연금 사업, 공공기관 340곳부터 시작 검토”", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "류재철 LG전자 CEO “AI 시대 전력·열 관리가 효율 좌우”…냉각 기술 강조", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "AI·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "시진핑에 먼저 다가간 다카이치…악수 직후 中광물 규제 때렸다", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "배추값 반토막, 비료값 36% 급등…내년 밥상 물가 ‘부메랑’ 될까", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "중앙일보", "title": "피클 박채근 대표, \"무료 정책으로 이용자 편의 확대\"", "time": "2026-12-15 12:00", "url": "https://www.joongang.co.kr/sitemap/index/2026/12/15", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "서울 자율주행 택시도 달린다…상암에서 딱 1대", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "유럽도 테슬라 자율주행 허용…한국은 검토 중", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "트럼프 '겨울 궁전'서 한미회담…골프는 안 할 듯", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "국제·외교", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "G20 공동선언문 첫 불발…시진핑과는 별도 만찬", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "국제·외교", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "20%대 최저 지지율…'민생 정책'으로 국면 전환 시도", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "내일 재판관 9명 첫 평의…\"기피 신청도 검토\"", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "'탄핵 반발' 법원장 첫 사의…판사들 유감 표명 잇따라", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "조희대 탄핵", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "한국예탁결제원도 해킹 공격당해…개인주주 정보 유출", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "산업·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "서울 주요 지역 약세·금리 상승에 아파트 분양 전망 하락", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "부동산", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "민주당, 조희대 탄핵안 처리 시점 고심…강경파는 \"즉시 의결\"", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "조희대 탄핵", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "현대카드, 해킹으로 가맹점주 개인정보 80여만 건 유출", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "산업·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "LG엔솔, 생산공장 3곳 추가 재가동…15곳 중 13곳 정상화", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "산업·기술", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "정부, 보조금 대신 기업 지분투자…내년 4.7조 원 규모 사업부터", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "정치", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "일본 \"북, 탄도미사일 최소 2발 발사…일 EEZ 밖 낙하\"", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "국제", "section": "국제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "\"트럼프, '금리 낮춰야' 연준 이사들에 직접 이메일\"", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "국제·외교", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "첫 준비기일 29일…조희대 대리인에 전 헌재소장", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "조희대 탄핵", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "'12.3 내란' 첫 확정…'단전·단수' 이상민 징역 9년", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "SBS", "title": "인스타·페북 등 메타 서비스 '먹통'…\"확인되지 않은 이유\"", "time": "2026-12-16 12:00", "url": "https://news.sbs.co.kr/news/newsMain.do", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "19일 마러라고서 한미 정상회담‥\"경제·안보 논의\"", "time": "2026-12-17 12:00", "url": "https://imnews.imbc.com/", "topic": "국제·외교", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "이 대통령, 강금실·임웅순·홍익표 청문보고서 재송부 요청", "time": "2026-12-17 12:00", "url": "https://imnews.imbc.com/", "topic": "정치", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "윤상도 서울북부지법원장 사의 표명‥조희대 탄핵소추 후 처음", "time": "2026-12-17 12:00", "url": "https://imnews.imbc.com/", "topic": "조희대 탄핵", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "한준호 임명에 여당 내 기대·우려 교차‥\"본인이 증명해야\"", "time": "2026-12-17 12:00", "url": "https://imnews.imbc.com/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "미 \"10조 원 더 보내라\"‥김정관 긴급 방미", "time": "2026-12-17 12:00", "url": "https://imnews.imbc.com/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "취업자 증가 폭 10만 명 밑으로‥청년 고용 '비상'", "time": "2026-12-17 12:00", "url": "https://imnews.imbc.com/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "中·日 정상 '1분 30초' 대화‥지난해 11월 이후 '최장'", "time": "2026-12-17 12:00", "url": "https://imnews.imbc.com/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "MBC", "title": "조희대 탄핵심판 첫 변론기일 29일 오후 3시‥헌재, 양측에 출석 요구", "time": "2026-12-17 12:00", "url": "https://imnews.imbc.com/", "topic": "조희대 탄핵", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "한국경제", "title": "[마감시황] 외국인 2.8조 매도에 코스피 5010선 마감…코스닥은 상승 전환", "time": "2026-12-15 12:00", "url": "https://www.hankyung.com/", "topic": "증시·투자", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "한국경제", "title": "외국인 10조 팔고 하이닉스 매입도 끝…코스피, 누가 받치나", "time": "2026-12-15 12:00", "url": "https://www.hankyung.com/", "topic": "증시·투자", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "KBS", "title": "초겨울 실종…‘슈퍼 엘니뇨’만 탓할 수 없는 이유", "time": "2026-12-16 12:00", "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8739909", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "조선일보", "title": "'회원 500만' 국내 최대 여성단체도 나선다... 18일 헌재 앞서 \"탄핵기각 촉구\"", "time": "2026-12-16 12:00", "url": "https://www.chosun.com/national/", "topic": "조희대 탄핵", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "조선일보", "title": "대전~제천 고속도로 국가계획 반영…단양~보은 44분 단축", "time": "2026-12-16 12:00", "url": "https://www.chosun.com/national/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "조선일보", "title": "박찬대 \"서울 7호선 청라 연장선 1단계, 2028년 9월 준공 목표\"", "time": "2026-12-16 12:00", "url": "https://www.chosun.com/national/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "조선일보", "title": "서울시, 2030년까지 공공시설 500곳에 '동네 거실'…외로움 없는 도시 만든다", "time": "2026-12-16 12:00", "url": "https://www.chosun.com/national/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "조선일보", "title": "전국 법대 교수 182명도 성명... \"대법원장 탄핵, 공정한 재판 헌법가치 위협\"", "time": "2026-12-16 12:00", "url": "https://www.chosun.com/national/", "topic": "조희대 탄핵", "section": "정치", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "뉴시스", "title": "현대차그룹, 232명 임원 승진·선임…부사장·전무 승진 33.3% 늘려 \"안정 속 실행력 강화\"", "time": "2026-12-17 12:00", "url": "https://nwww.newsis.com/live/today/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "뉴시스", "title": "팸텍-미래산업, 반도체 검사 온도제어 기술 공동개발", "time": "2026-12-17 12:00", "url": "https://nwww.newsis.com/live/today/", "topic": "반도체", "section": "산업·기술", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "뉴시스", "title": "인천 송도서 만취 운전하다 교통섬 울타리 쾅…40대 조사", "time": "2026-12-17 12:00", "url": "https://nwww.newsis.com/live/today/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "뉴시스", "title": "성남은행2, 주민주도 재개발 추진…도시재생지역 해제 추진", "time": "2026-12-17 12:00", "url": "https://nwww.newsis.com/live/today/", "topic": "경제", "section": "경제", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "뉴시스", "title": "신규원전 유치 등 경북 '전주기 원자력산업 육성' 가속", "time": "2026-12-17 12:00", "url": "https://nwww.newsis.com/live/today/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}, {"outlet": "뉴시스", "title": "경기도농기원 \"치유농업, 우울감 66% 줄고 기억감퇴 완화\"", "time": "2026-12-17 12:00", "url": "https://nwww.newsis.com/live/today/", "topic": "기타", "section": "기타", "frame": "제목에서 관찰된 핵심 표현", "tags": []}];
+let news=[...SNAPSHOT];
+const NAV=[['dashboard','오늘의 이슈'],['compare','프레임 비교'],['clusters','유사 군집'],['similar','재작성 검토'],['news','전체 뉴스'],['subscribe','관심 주제'],['refresh','갱신']];
+let selectedIssue='';
+const stop=new Set(['속보','오늘','관련','대한','한국','위해','논의','검토','정부','기자','뉴스','이번','등','및','첫','앞서','에서','으로','하는','했다','있다','한다','될','한','이','가','은','는','을','를','의','에']);
+function tokenize(s){return s.replace(/[^0-9A-Za-z가-힣 ]/g,' ').split(/\s+/).map(x=>x.trim()).filter(x=>x.length>1&&!stop.has(x))}
+function sim(a,b){const A=new Set(tokenize(a)),B=new Set(tokenize(b));if(!A.size||!B.size)return 0;let i=0;A.forEach(x=>B.has(x)&&i++);return i/(A.size+B.size-i)}
+function issueMap(){const m={};news.forEach(n=>{const k=n.topic||'기타';(m[k]??=[]).push(n)});return m}
+function init(){document.getElementById('nav').innerHTML=NAV.map(([id,l],i)=>`<button data-id="${id}" class="${i===0?'active':''}" onclick="go('${id}')">${l}</button>`).join('');setCollectRange();populateFilters();renderAll();loadCachedNews();}
+function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));if(id==='compare'&&!selectedIssue){selectedIssue=Object.entries(issueMap()).sort((a,b)=>b[1].length-a[1].length)[0]?.[0]||'';renderCompare()}window.scrollTo({top:120,behavior:'smooth'})}
+function renderAll(){renderStats();renderIssues();renderCompare();renderClusters();recomputeSimilarity();renderNews();renderSubs()}
+function renderStats(){
+  const dates=news.map(n=>String(n.time).slice(0,10)).filter(Boolean).sort();
+  const heroMeta=document.getElementById('heroMeta');
+  if(heroMeta){
+    heroMeta.textContent=dates.length
+      ? `${dates[0]} ~ ${dates[dates.length-1]} 실제 공개 기사 데이터 기준`
+      : '실제 공개 기사 데이터 기준';
+  }
+}
+function countDup(){let c=0;for(let i=0;i<news.length;i++)for(let j=i+1;j<news.length;j++)if(sim(news[i].title,news[j].title)>=.34)c++;return c}
+function renderIssues(){const m=issueMap();const saved=JSON.parse(localStorage.getItem('framecheck_subs')||'[]');const arr=Object.entries(m).sort((a,b)=>(saved.includes(b[0])-saved.includes(a[0]))||b[1].length-a[1].length).slice(0,9);document.getElementById('issueCards').innerHTML=arr.map(([k,v],i)=>{const outlets=new Set(v.map(x=>x.outlet)).size;const pct=Math.min(100,35+v.length*9);return `<article class="card issue-card" onclick="openIssue('${esc(k)}')"><span class="pill">${i<3?'↑ 주요 이슈':'이슈'}</span><h3>${k}</h3><div class="tiny">다수 기사 · ${outlets}개 매체</div><div class="trend"><i style="width:${pct}%"></i></div><div class="tiny">${[...new Set(v.flatMap(x=>x.tags||[]))].slice(0,4).join(' · ')}</div></article>`}).join('')}
+function openIssue(k){selectedIssue=k;renderCompare();go('compare')}
+function esc(s){return String(s).replace(/'/g,"\\'")}
+function renderCompare(){const m=issueMap();const keys=Object.keys(m).sort((a,b)=>m[b].length-m[a].length);if(!selectedIssue)selectedIssue=keys[0]||'';document.getElementById('issueMenu').innerHTML=keys.map(k=>`<button class="${k===selectedIssue?'active':''}" onclick="selectedIssue='${esc(k)}';renderCompare()"><b>${k}</b><div class="tiny" style="margin-top:4px">${m[k].length}건 · ${new Set(m[k].map(x=>x.outlet)).size}개 매체</div></button>`).join('');const items=m[selectedIssue]||[];document.getElementById('comparePanel').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><span class="pill">제목 기준 비교</span><h3 style="font-size:28px;margin:10px 0 5px">${selectedIssue}</h3><div class="tiny">표현·강조점·핵심 쟁점 비교 · 최종 판단은 원문 확인</div></div><button class="btn" onclick="openModalForIssue('${esc(selectedIssue)}')">집중 보기</button></div><div class="frame-grid" style="margin-top:18px">${items.map(n=>`<div class="frame-item"><div class="outlet">${n.outlet} · ${n.time||''}</div><div class="headline">${n.title}</div><div class="tags"><span class="tag">${n.frame||'제목 중심 보도'}</span>${(n.tags||[]).map(t=>`<span class="tag">#${t}</span>`).join('')}</div><a href="${n.url}" target="_blank" rel="noopener" style="display:inline-block;color:var(--cyan);margin-top:11px;font-size:12px;text-decoration:none">원문 확인 ↗</a></div>`).join('')}</div>`}
+function renderClusters(){const m=issueMap();document.getElementById('clusterList').innerHTML=Object.entries(m).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>{const words={};v.flatMap(n=>tokenize(n.title)).forEach(w=>words[w]=(words[w]||0)+1);const top=Object.entries(words).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);return `<div class="cluster"><div><b>${k}</b><div class="tiny">다매체</div></div><div><div class="tags">${top.map(w=>`<span class="tag">${w}</span>`).join('')}</div><div class="tiny" style="margin-top:8px">대표 관점: ${[...new Set(v.map(x=>x.frame))].slice(0,3).join(' · ')}</div></div><div class="score">${v.length}</div></div>`}).join('')}
+function recomputeSimilarity(){
+  const arr=[];
+  for(let i=0;i<news.length;i++)for(let j=i+1;j<news.length;j++){
+    const s=sim(news[i].title,news[j].title);
+    if(s>=.22)arr.push({a:news[i],b:news[j],s});
+  }
+  arr.sort((x,y)=>y.s-x.s);
+  document.getElementById('suspectList').innerHTML=(arr.slice(0,12).map(x=>{
+    const mins=(()=>{
+      const a=new Date((x.a.time||'').replace(' ','T')),b=new Date((x.b.time||'').replace(' ','T'));
+      return (!isNaN(a)&&!isNaN(b))?Math.round(Math.abs(a-b)/60000):null;
+    })();
+    const type=x.s>=.75?'매우 높은 제목 중첩':x.s>=.5?'높은 제목 중첩':'유사 표현 검토';
+    return `<div class="suspect">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <div class="pill">유사도 ${(x.s*100).toFixed(0)}%</div>
+        <span class="sentiment-badge sent-neutral">${type}</span>
+      </div>
+      <div style="margin-top:12px"><b>${x.a.outlet}</b> · ${x.a.title}</div>
+      <div class="tiny" style="margin:8px 0">↕ 비교</div>
+      <div><b>${x.b.outlet}</b> · ${x.b.title}</div>
+      <div class="meter"><i style="width:${x.s*100}%"></i></div>
+      <div class="tiny">
+        ${mins!==null?`발행 시각 차이 ${mins}분 · `:''}제목 토큰 유사도 기반 검토 후보.
+        속보·통신사 전재·보도자료 여부를 원문에서 추가 확인해야 하며 복제/AI 작성 여부를 확정하지 않음.
+      </div>
+    </div>`;
+  }).join('')||'<div class="empty">현재 임계치 이상의 유사 기사 후보가 없습니다.</div>');
+}
+function populateFilters(){const outs=[...new Set(news.map(n=>n.outlet))].sort();const topics=[...new Set(news.map(n=>n.topic))].sort();document.getElementById('outletFilter').innerHTML='<option value="">전체 언론사</option>'+outs.map(x=>`<option>${x}</option>`).join('');document.getElementById('topicFilter').innerHTML='<option value="">전체 이슈</option>'+topics.map(x=>`<option>${x}</option>`).join('')}
+
+let CURRENT_SENTIMENT='';
+function classifySentiment(title){
+  const t=String(title||'');
+  const pos=['성공','상승','회복','개선','확대','증가','최고','호조','수상','돌파','완화','지원','합의','승리','흑자','성장','반등','강세','신기록','수주','출시'];
+  const neg=['하락','폭락','급락','위기','논란','의혹','사망','실패','감소','적자','붕괴','충돌','비상','피해','구속','기소','탄핵','해킹','유출','파업','중단','폐쇄','경고','반발','갈등','침공','사고'];
+  const p=pos.filter(w=>t.includes(w)).length;
+  const n=neg.filter(w=>t.includes(w)).length;
+  if(p>n) return '긍정';
+  if(n>p) return '부정';
+  return '중립';
+}
+function sentimentClass(s){return s==='긍정'?'sent-positive':s==='부정'?'sent-negative':'sent-neutral';}
+function setSentimentFilter(v,btn){
+  CURRENT_SENTIMENT=v;
+  document.querySelectorAll('#sentimentFilters button').forEach(b=>b.classList.remove('active-sentiment'));
+  if(btn) btn.classList.add('active-sentiment');
+  renderNews();
+}
+
+function renderNews(){
+  const q=(document.getElementById('search')?.value||'').toLowerCase(),
+        o=document.getElementById('outletFilter')?.value||'',
+        t=document.getElementById('topicFilter')?.value||'',
+        sec=document.getElementById('sectionFilter')?.value||'',
+        mon=(document.getElementById('monthFilter')||{}).value||'';
+  const arr=news.filter(n=>
+    (!o||n.outlet===o)&&
+    (!t||n.topic===t)&&
+    (!sec||n.section===sec)&&
+    (!mon||String(n.time).startsWith(mon))&&
+    (!CURRENT_SENTIMENT||classifySentiment(n.title)===CURRENT_SENTIMENT)&&
+    (!q||(n.title+n.outlet+n.topic+(n.tags||[]).join(' ')).toLowerCase().includes(q))
+  ).sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  document.getElementById('newsList').innerHTML=
+    arr.map(n=>{
+      const s=classifySentiment(n.title);
+      return `<article class="news">
+        <div><div class="source">${n.outlet}</div><div class="meta">${n.section||'뉴스'}</div></div>
+        <div><h4>${n.title}</h4><div class="meta">${n.time||''} · ${n.topic||'기타'} · ${n.frame||''}</div></div>
+        <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+          <span class="sentiment-badge ${sentimentClass(s)}">${s}</span>
+          <a href="${n.url}" target="_blank" rel="noopener">원문 ↗</a>
+        </div>
+      </article>`;
+    }).join('') || '<div class="empty">조건에 맞는 기사가 없습니다.</div>';
+}
+function renderSubs(){const topics=[...new Set(news.map(n=>n.topic))].sort();const saved=JSON.parse(localStorage.getItem('framecheck_subs')||'[]');document.getElementById('subs').innerHTML=topics.map(t=>`<div class="sub ${saved.includes(t)?'active':''}" onclick="toggleSub('${esc(t)}')"><b>${saved.includes(t)?'✓ ':''}${t}</b><span class="tiny">${news.filter(n=>n.topic===t).length}건 모니터링</span></div>`).join('');const feed=news.filter(n=>saved.includes(n.topic)).sort((a,b)=>(b.time||'').localeCompare(a.time||'')).slice(0,8);document.getElementById('subFeed').innerHTML=feed.length?feed.map(n=>`<div style="padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)"><b>${n.outlet}</b> · ${n.title}<div class="tiny">${n.topic} · ${n.time}</div></div>`).join(''):'<div class="tiny">관심 주제를 선택하면 관련 뉴스가 여기에 모입니다.</div>';renderIssues()}
+function toggleSub(t){const s=new Set(JSON.parse(localStorage.getItem('framecheck_subs')||'[]'));s.has(t)?s.delete(t):s.add(t);localStorage.setItem('framecheck_subs',JSON.stringify([...s]));renderSubs()}
+function openModalForIssue(k){const v=issueMap()[k]||[];document.getElementById('modalContent').innerHTML=`<span class="pill">ISSUE DEEP DIVE</span><h2 style="font-size:34px">${k}</h2><p style="color:var(--muted)">다수 기사의 헤드라인을 비교합니다. 제목만으로 정치적 성향이나 사실 여부를 단정하지 않습니다.</p>${v.map(n=>`<div class="frame-item" style="margin-top:10px"><div class="outlet">${n.outlet}</div><div class="headline">${n.title}</div><div class="tags"><span class="tag">${n.frame}</span>${(n.tags||[]).map(t=>`<span class="tag">#${t}</span>`).join('')}</div><a href="${n.url}" target="_blank" style="color:var(--cyan);display:inline-block;margin-top:10px">원문 확인 ↗</a></div>`).join('')}`;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function dateISO(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
+function fmtDate(s){return String(s||'').replaceAll('-','.')}
+function getCollectRange(){const start='2026-09-01';const now=new Date();const endDate=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1);const floor=new Date(2026,8,1);if(endDate<floor)return {start,end:start};return {start,end:dateISO(endDate)}}
+function setCollectRange(){const r=getCollectRange();const el=document.getElementById('collectRange');if(el)el.textContent=`${fmtDate(r.start)}  →  ${fmtDate(r.end)}`}
+async function loadCachedNews(){
+  const status=document.getElementById('cacheStatus');
+  if(location.protocol==='file:'){
+    if(status) status.textContent='HTML 단독 실행 중 · 2026.09.01~12.17 공개 검색·언론사 아카이브에서 확인한 실제 기사 제목 158건을 내장했습니다.';
+    return;
+  }
+  try{
+    const r=await fetch('/api/news',{cache:'no-store'});
+    if(!r.ok) throw new Error('no cache');
+    const d=await r.json();
+    const arr=Array.isArray(d)?d:(d.news||[]);
+    if(arr.length){
+      news=arr.map(normalize).filter(x=>x.outlet&&x.title&&x.url);
+      populateFilters();
+      renderAll();
+      const meta=d.meta||{};
+      if(status) status.textContent=`저장 데이터 ${news.length.toLocaleString()}건 · ${meta.start||'2026-09-01'} ~ ${meta.end||'최근 수집일'} · 마지막 갱신 ${meta.updated_at||''}`;
+    }
+  }catch(e){
+    if(status) status.textContent='현재 내장된 뉴스 데이터로 실행 중입니다.';
+  }
+}
+
+async function refreshNews(){
+  const range=getCollectRange();
+  const s=document.getElementById('refreshStatus');
+  const b=document.getElementById('refreshBtn');
+
+  if(location.protocol==='file:'){
+    setCollectRange();
+    s.innerHTML=`<b>${fmtDate(range.start)} ~ ${fmtDate(range.end)}</b><br>수집 범위가 자동 계산되었습니다. HTML 파일만 직접 연 상태에서는 브라우저 보안상 언론사 전체 자동 재수집은 실행되지 않으며, 현재 내장 데이터는 그대로 사용할 수 있습니다.`;
+    return;
+  }
+
+  b.disabled=true;
+  b.textContent='수집 중…';
+  s.textContent=`${fmtDate(range.start)} ~ ${fmtDate(range.end)} 주요 언론사 기사를 다시 수집하고 있습니다.`;
+
+  try{
+    const r=await fetch(`/api/refresh?start=${range.start}&end=${range.end}`,{method:'POST',cache:'no-store'});
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error||('HTTP '+r.status));
+    const arr=d.news||[];
+    if(!arr.length) throw new Error('수집된 기사가 없습니다.');
+    news=arr.map(normalize).filter(x=>x.outlet&&x.title&&x.url);
+    selectedIssue='';
+    populateFilters();
+    renderAll();
+    s.textContent=`갱신 완료 · ${fmtDate(d.meta.start)} ~ ${fmtDate(d.meta.end)} · ${news.length.toLocaleString()}건 · ${d.meta.outlets}개 매체`;
+    const cs=document.getElementById('cacheStatus');
+    if(cs) cs.textContent=`저장 데이터 ${news.length.toLocaleString()}건 · 마지막 갱신 ${d.meta.updated_at}`;
+  }catch(e){
+    s.textContent='자동 수집 서버에 연결되지 않았습니다. 현재 내장 데이터는 계속 사용할 수 있습니다.';
+  }finally{
+    b.disabled=false;
+    b.textContent='뉴스 최신화';
+  }
+}
+
+function normalize(x){return {outlet:x.outlet||x.source||x.publisher||'',title:x.title||x.headline||'',time:x.time||x.published_at||x.date||'',url:x.url||x.link||'',topic:x.topic||x.issue||'기타',section:x.section||x.category||'뉴스',frame:x.frame||x.angle||'제목 중심 보도',tags:x.tags||[]}}
+function dl(name,text,type='text/plain'){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function downloadJSON(){const r=getCollectRange();dl(`framecheck-news_${r.start}_${r.end}.json`,JSON.stringify(news,null,2),'application/json')}
+function downloadCSV(){const r=getCollectRange();const rows=[['언론사','제목','발행시각','이슈','분야','감성','프레임','URL'],...news.map(n=>[n.outlet,n.title,n.time,n.topic,n.section,classifySentiment(n.title),n.frame,n.url])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');dl(`framecheck-news_${r.start}_${r.end}.csv`,csv,'text/csv')}
+function downloadBriefing(){
+  const r=getCollectRange();
+  const m=issueMap();
+  const top=Object.entries(m).sort((a,b)=>b[1].length-a[1].length).slice(0,5);
+  let out=`FRAMECHECK PERIOD BRIEFING\n${r.start} ~ ${r.end}\n\n`;
+  top.forEach(([k,v],i)=>{
+    out+=`${i+1}. ${k} (다수 기사 / 다매체)\n`;
+    v.slice(0,4).forEach(n=>{
+      out+=`- ${n.outlet}: ${n.title}\n  관찰된 초점: ${n.frame}\n  ${n.url}\n`;
+    });
+    out+="\n";
+  });
+  out+="※ 제목·공개 출처 기반 비교 보조 정보. 원문 확인 권장.\n";
+  dl(`FRAMECHECK_briefing_${r.start}_${r.end}.txt`,out);
+}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});init();
+</script>
+</body></html>
